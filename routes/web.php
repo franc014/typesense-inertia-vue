@@ -20,6 +20,7 @@ Route::get('/search', function (Client $client) {
     $searchParams = [
         'q' => $query,
         'query_by' => 'title',
+
         //'facet_by' => 'authors',
     ];
 
@@ -33,24 +34,8 @@ Route::get('/search', function (Client $client) {
     ]);
 });
 
-Route::get('/instant-search', function (Client $client) {
-
-    $query = request('q', '*');
-
-    $searchParams = [
-        'q' => $query,
-        'query_by' => 'title',
-        //'facet_by' => 'authors',
-    ];
-
-    $results = $client->collections['books']->documents->search($searchParams);
-
-    $results = collect($results['hits'])->pluck('highlights')->flatten(1)->pluck('snippet');
-
-
-    return Inertia::render('Search/Instant', [
-        'results' => $results
-    ]);
+Route::get('/instant-search', function () {
+    return Inertia::render('Search/Instant');
 });
 
 require __DIR__.'/settings.php';
