@@ -1,6 +1,6 @@
 <?php
 
-
+use App\Models\Course;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Typesense\Client;
@@ -36,6 +36,10 @@ Route::get('/search', function (Client $client) {
 
 Route::get('/instant-search', function () {
     return Inertia::render('Search/Instant');
+});
+
+Route::get('/search-courses', function () {
+    return Course::search('dolorem')->get();
 });
 
 require __DIR__.'/settings.php';
