@@ -39,7 +39,10 @@ Route::get('/instant-search', function () {
 });
 
 Route::get('/search-courses', function () {
-    return Course::search('dolorem')->get();
+    return Course::search(request('q', '*'))->options([
+        'query_by' => 'embedding',
+        'exclude_fields' => 'embedding',
+    ])->raw();
 });
 
 require __DIR__.'/settings.php';
